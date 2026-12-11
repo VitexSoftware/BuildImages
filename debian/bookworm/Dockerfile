@@ -37,5 +37,18 @@ RUN chmod +x /usr/local/bin/add-vitexsoftware-apt.sh \
     && chmod 0440 /etc/sudoers.d/jenkins \
     && rm -rf /var/lib/apt/lists*
 
+# PHP 8.6 from deb.sury.org for forward-compatibility tests. The distro PHP
+# stays the default (update-alternatives is reset below) so that package
+# builds keep resolving dependencies against the distribution's PHP.
+RUN DISTRO_PHP="$(readlink -f "$(command -v php)")" \
+    && curl -fsSL https://packages.sury.org/php/apt.gpg | gpg --dearmor -o /etc/apt/keyrings/sury-php.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/sury-php.gpg] https://packages.sury.org/php/ bookworm main" > /etc/apt/sources.list.d/sury-php.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends php8.6-cli php8.6-intl php8.6-xml php8.6-mbstring \
+    && update-alternatives --set php "$DISTRO_PHP" \
+    && php -v | head -1 \
+    && php8.6 -v | head -1 \
+    && rm -rf /var/lib/apt/lists*
+
 CMD ["bash"]
 

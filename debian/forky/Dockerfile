@@ -36,5 +36,7 @@ RUN chmod +x /usr/local/bin/add-vitexsoftware-apt.sh \
     && chmod 0440 /etc/sudoers.d/jenkins \
     && rm -rf /var/lib/apt/lists*
 
+# PHP 8.6 from deb.sury.org is not added here: sury.org has no forky repository yet.
+
 CMD ["bash"]
 

@@ -4,7 +4,7 @@
 // Same node-local build trees (no source stash, nothing built in the shared NFS
 // workspace), plus an architecture axis: every distro is built on every architecture
 // of the package. node(architecture) relies on the platformlabeler plugin labels.
-// Dynamic Kubernetes pod agents (label amd64_jenkins-agent_linux) are excluded: their
+// Dynamic Kubernetes pod agents (label jenkins-agent) are excluded: their
 // docker daemon runs in a separate dind sidecar that cannot see the node-local build
 // dirs mounted by docker run -v ("process apparently never started", exit code -2).
 
@@ -271,7 +271,7 @@ distributions.each { distro ->
         def artifacts = []
         def buildVer = ''
 
-        node("${architecture} && !amd64_jenkins-agent_linux") {
+        node("${architecture} && !jenkins-agent") {
             ansiColor('xterm') {
                 def root = nodeLocalRoot()
                 def buildId = localBuildId(distroCode, architecture)
